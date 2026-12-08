@@ -1,0 +1,24 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Veltro API", "version": "1.0.0",
+    "description": "Simulated digital banking API. All monetary values are NGN in customer-facing JSON and kobo internally." },
+  "servers": [{ "url": "/api/v1" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/health": { "get": { "security": [], "responses": { "200": { "description": "Service healthy" } } } },
+    "/auth/register": { "post": { "security": [], "responses": { "201": { "description": "Registered" } } } },
+    "/auth/login": { "post": { "security": [], "responses": { "200": { "description": "Authenticated" } } } },
+    "/wallet": { "get": { "responses": { "200": { "description": "Wallet balance" } } } },
+    "/deposits/demo": { "post": { "responses": { "201": { "description": "Simulated demo deposit" } } } },
+    "/withdrawals/demo": { "post": { "responses": { "201": { "description": "Simulated demo withdrawal" } } } },
+    "/transfers/internal": { "post": { "responses": { "201": { "description": "Internal transfer" } } } },
+    "/bills/pay": { "post": { "responses": { "201": { "description": "Simulated bill payment" } } } },
+    "/loans/applications": { "post": { "responses": { "201": { "description": "Loan application" } } } },
+    "/admin/dashboard": { "get": { "responses": { "200": { "description": "Administrator dashboard" } } } }
+  }
+}

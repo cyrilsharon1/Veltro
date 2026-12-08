@@ -1,0 +1,12 @@
+{
+  "info": { "name": "Veltro API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000/api/v1" }, { "key": "accessToken", "value": "" }],
+  "item": [
+    { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "url": "{{baseUrl}}/auth/register", "body": { "mode": "raw", "raw": "{\n  \"fullName\":\"Demo User\",\n  \"email\":\"demo@veltro.local\",\n  \"phone\":\"08012345678\",\n  \"password\":\"Password123\"\n}" } } },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\n  \"email\":\"demo@veltro.local\",\n  \"password\":\"Password123\"\n}" } } },
+    { "name": "Wallet", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+      "url": "{{baseUrl}}/wallet" } }
+  ]
+}

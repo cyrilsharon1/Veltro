@@ -1,0 +1,16 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { AppProviders } from './app/providers'
+import App from './App'
+import './styles/globals.css'
+import './styles/public.css'
+import './styles/banking-features.css'
+import './styles/workspace.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <AppProviders>
+      <App />
+    </AppProviders>
+  </StrictMode>,
+)

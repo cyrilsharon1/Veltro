@@ -1,0 +1,15 @@
+# Environment secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and generated builds
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Logs and local files
+*.log
+*.local
+.DS_Store
+Thumbs.db
