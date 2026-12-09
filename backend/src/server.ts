@@ -6,7 +6,7 @@ import { startSavingsJobs } from './jobs/savingsJobs';
 import { startLoanReminderJobs } from './jobs/loanReminderJobs';
 
 connectDatabase()
-  .then(() => app.listen(env.port, () => {
+  .then(() => app.listen(env.port, '0.0.0.0', () => {
     console.log(`Veltro API on port ${env.port}`);
     startFixedDepositJobs();
     startSavingsJobs();
