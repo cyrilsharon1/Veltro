@@ -57,6 +57,11 @@ function AuthRoute({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
   return <AuthPage mode={mode} />
 }
 
+function CompleteProfileRoute() {
+  if (!hasAuthSession()) return <Navigate to="/login" replace />
+  return <Suspense fallback={<RouteLoading label="Preparing account setup" />}><ProfileCompletionPage /></Suspense>
+}
+
 const topic = (name: PublicTopic) => <TopicPage topic={name} />
 
 export const router = createBrowserRouter([
@@ -78,7 +83,7 @@ export const router = createBrowserRouter([
       { path: '/reset-password', element: <Suspense fallback={<RouteLoading />}><ResetPasswordPage /></Suspense> },
     ],
   },
-  { path: '/complete-profile', element: hasAuthSession() ? <Suspense fallback={<RouteLoading label="Preparing account setup" />}><ProfileCompletionPage /></Suspense> : <Navigate to="/login" replace /> },
+  { path: '/complete-profile', element: <CompleteProfileRoute /> },
   { element: <ProfileGate />, children: [
     { path: '/app', element: <AppRoute /> },
     { path: '/app/cards', element: <CardsRoute /> },
